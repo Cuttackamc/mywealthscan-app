@@ -1,0 +1,1 @@
+var e={background:`var(--card)`,border:`1px solid var(--border)`,borderRadius:8,fontSize:12},t={color:`var(--foreground)`};export{e as n,t};

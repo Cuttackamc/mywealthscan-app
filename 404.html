@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta http-equiv="Content-Security-Policy" content="default-src &#39;self&#39;; script-src &#39;self&#39; &#39;unsafe-inline&#39;; style-src &#39;self&#39; &#39;unsafe-inline&#39;; img-src &#39;self&#39; data: blob:; font-src &#39;self&#39;; connect-src &#39;self&#39;; worker-src &#39;self&#39;; manifest-src &#39;self&#39;; base-uri &#39;self&#39;; form-action &#39;self&#39;">
+
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/mywealthscan-app/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta
+      name="description"
+      content="myWealthScan: Your complete money health check. Private, educational, India-specific."
+    />
+    <meta name="theme-color" content="#0F766E" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0B1220" media="(prefers-color-scheme: dark)" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="myWealthScan" />
+    <meta property="og:title" content="myWealthScan: Your complete money health check" />
+    <meta
+      property="og:description"
+      content="Green, Amber and Red signals for every area of your finances. Private: your data never leaves your device."
+    />
+    <meta name="twitter:card" content="summary" />
+    <meta name="application-name" content="myWealthScan" />
+    <meta name="apple-mobile-web-app-title" content="myWealthScan" />
+    <link rel="manifest" href="/mywealthscan-app/manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="/mywealthscan-app/icons/apple-touch-icon.png" />
+    <link rel="preload" href="/mywealthscan-app/fonts/poppins-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <title>myWealthScan: Your complete money health check</title>
+    <script>
+      // Runs before the app: move settings saved under the old app name, then apply the
+      // theme before first paint to avoid a flash of the wrong theme.
+      ;(function () {
+        try {
+          var moves = [
+            ['ms-theme', 'mws-theme'],
+            ['ms-prefs', 'mws-prefs'],
+            ['ms-quick-check', 'mws-quick-check'],
+          ]
+          for (var i = 0; i < moves.length; i++) {
+            var v = localStorage.getItem(moves[i][0])
+            if (v !== null && localStorage.getItem(moves[i][1]) === null)
+              localStorage.setItem(moves[i][1], v)
+            localStorage.removeItem(moves[i][0])
+          }
+          localStorage.removeItem('ms-dev-paid-preview')
+          try {
+            var prefs = JSON.parse(localStorage.getItem('mws-prefs') || '{}')
+            if (prefs.state && prefs.state.largeText)
+              document.documentElement.classList.add('text-large')
+          } catch (e) {}
+          var t = localStorage.getItem('mws-theme') || 'system'
+          var dark =
+            t === 'dark' ||
+            (t === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches)
+          document.documentElement.classList.toggle('dark', dark)
+          document.documentElement.style.colorScheme = dark ? 'dark' : 'light'
+        } catch (e) {}
+      })()
+    </script>
+    <script type="module" crossorigin src="/mywealthscan-app/assets/index-BMxL-bHb.js"></script>
+    <link rel="stylesheet" crossorigin href="/mywealthscan-app/assets/index-BaBQayqM.css">
+  </head>
+  <body>
+    <div id="root"></div>
+  </body>
+</html>
